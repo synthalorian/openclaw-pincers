@@ -8,6 +8,7 @@ updates:
   open-pull-requests-limit: 5
   groups:
     github-actions-minor-patch:
+      applies-to: version-updates
       patterns:
       - "*"
       update-types:
@@ -27,6 +28,7 @@ updates:
   open-pull-requests-limit: 5
   groups:
     cargo-minor-patch:
+      applies-to: version-updates
       patterns:
       - "*"
       update-types:
@@ -46,6 +48,7 @@ updates:
   open-pull-requests-limit: 5
   groups:
     npm-minor-patch:
+      applies-to: version-updates
       patterns:
       - "*"
       update-types:
@@ -65,6 +68,7 @@ updates:
   open-pull-requests-limit: 5
   groups:
     gradle-minor-patch-src-tauri-gen-android:
+      applies-to: version-updates
       patterns:
       - "*"
       update-types:
@@ -85,6 +89,7 @@ updates:
   open-pull-requests-limit: 5
   groups:
     gradle-minor-patch-src-tauri-gen-android-app:
+      applies-to: version-updates
       patterns:
       - "*"
       update-types:

@@ -1,0 +1,37 @@
+name: Dependabot auto-merge
+
+# Turns on auto-merge (squash) for Dependabot pull requests that only contain
+# semver-patch updates. Minor and major updates are left for manual review.
+#
+# Auto-merge only waits for required status checks, so the default branch needs
+# required checks configured. Without them the pull request merges as soon as it
+# is mergeable. Auto-merge must also be allowed in the repository settings.
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge-patch:
+    name: Auto-merge Dependabot patch updates
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Read Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable auto-merge for patch updates
+        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
